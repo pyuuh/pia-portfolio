@@ -1,0 +1,25 @@
+.site-footer {
+  border-top: var(--border-ink);
+  padding-block: 1.5rem;
+  background: var(--green-primary);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.footer-copy {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.footer-accent {
+  color: var(--yellow-pop);
+}

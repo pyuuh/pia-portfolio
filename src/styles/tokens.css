@@ -1,0 +1,85 @@
+:root,
+[data-theme='light'] {
+  /* Sticker-Zine Light Mode */
+  --bg-page: #FAF7F0;
+  --bg-band-blush: #FDEEEF;
+  --bg-band-mint: #EFF9F1;
+  --bg-card: #FFFFFF;
+  --bg-card-alt: #F6F2E9;
+
+  --green-primary: #349B59;
+  --green-dark: #184E34;
+  --yellow-pop: #FFD452;
+  --blue-pop: #74B9FF;
+  --coral-pop: #F05D43;
+  --pink-pop: #F78FB3;
+  --purple-pop: #7B2FF7;
+  --lime-pop: #C6FF00;
+
+  /* Ink & Text (WCAG AA) */
+  --ink: #1B231E;
+  --text-primary: #1B231E;
+  --text-muted: #4A554E;
+  --text-on-green: #FFFFFF;
+
+  --border-ink: 2.5px solid #1B231E;
+  --border-ink-thin: 2px solid #1B231E;
+  --shadow-sticker: 4px 4px 0 #1B231E;
+  --shadow-sticker-lg: 6px 6px 0 #1B231E;
+  --shadow-sticker-hover: 7px 7px 0 #1B231E;
+  --dot-pattern: rgba(27, 35, 30, 0.08);
+  --highlight-text: #7B2FF7;
+}
+
+[data-theme='dark'] {
+  /* Sticker-Zine Dark Mode */
+  --bg-page: #12101A;
+  --bg-band-blush: #1B1526;
+  --bg-band-mint: #131D1A;
+  --bg-card: #1D1A29;
+  --bg-card-alt: #252134;
+
+  --green-primary: #256F40;
+  --green-dark: #98E6B3;
+  --yellow-pop: #FFD452;
+  --blue-pop: #74B9FF;
+  --coral-pop: #F05D43;
+  --pink-pop: #F78FB3;
+  --purple-pop: #7B2FF7;
+  --lime-pop: #C6FF00;
+
+  --ink: #E8E4F3;
+  --text-primary: #F2F0FF;
+  --text-muted: #B6B0CC;
+  --text-on-green: #FFFFFF;
+
+  --border-ink: 2.5px solid #3E3756;
+  --border-ink-thin: 2px solid #3E3756;
+  --shadow-sticker: 4px 4px 0 #07050C;
+  --shadow-sticker-lg: 6px 6px 0 #07050C;
+  --shadow-sticker-hover: 7px 7px 0 #7B2FF7;
+  --dot-pattern: rgba(242, 240, 255, 0.07);
+  --highlight-text: #C6FF00;
+}
+
+:root {
+  --font-display: 'Fredoka', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --space-xs: 0.4rem;
+  --space-sm: 0.75rem;
+  --space-md: 1.25rem;
+  --space-lg: 2rem;
+  --space-xl: 3.25rem;
+  --space-2xl: 4.5rem;
+
+  --container-max: 1120px;
+  --nav-height: 70px;
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-pill: 9999px;
+
+  --ease-pop: cubic-bezier(0.22, 1, 0.36, 1);
+}
