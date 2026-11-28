@@ -1,6 +1,6 @@
 # Pia C. Pacana — Portfolio
 
-Sticker-zine / retro-pop themed personal web portfolio built with React, Vite, and plain CSS for IT internship (OJT) applications.
+Retro-pop themed personal web portfolio built with React, Vite, and plain CSS.
 
 ## Edit Content
 
