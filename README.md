@@ -1,6 +1,6 @@
 # Pia C. Pacana — Portfolio
 
-Cyberpunk-themed personal web portfolio built with React, Vite, and plain CSS for IT / Software Engineering internship (OJT) applications.
+Sticker-zine / retro-pop themed personal web portfolio built with React, Vite, and plain CSS for IT internship (OJT) applications.
 
 ## Edit Content
 
