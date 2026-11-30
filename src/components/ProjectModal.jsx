@@ -70,6 +70,24 @@ export function ProjectModal({ project, onClose }) {
 
         <p className="modal-details">{project.details}</p>
 
+        {project.contribution && (
+          <div className="modal-subsection">
+            <h4 className="modal-subhead">My Contribution</h4>
+            <p className="modal-details">{project.contribution}</p>
+          </div>
+        )}
+
+        {project.features?.length > 0 && (
+          <div className="modal-subsection">
+            <h4 className="modal-subhead">Key Features</h4>
+            <ul className="modal-features-list">
+              {project.features.map((feat) => (
+                <li key={feat}>{feat}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+
         <div className="stack-list">
           {project.stack.map((tech) => (
             <span key={tech} className="stack-chip">

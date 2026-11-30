@@ -70,6 +70,29 @@
   line-height: 1.7;
 }
 
+.modal-subsection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.modal-subhead {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.modal-features-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--text-primary);
+  line-height: 1.65;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
 .modal-gallery {
   display: grid;
   grid-template-columns: 1fr;

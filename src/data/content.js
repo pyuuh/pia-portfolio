@@ -64,12 +64,20 @@ export const content = {
       id: 'cacaoguard',
       title: 'CacaoGuard',
       status: 'Capstone',
-      role: 'Front-End Developer',
-      date: 'November 2026',
+      role: 'Frontend Developer',
+      date: 'Capstone Research Project',
       summary:
-        'UAV-based cacao black pod disease detection using YOLOv8 and ResNet-50 on a Raspberry Pi 4B, paired with a SQLite-backed web dashboard.',
+        'UAV-based agricultural monitoring system designed to detect cacao black pod rot using computer vision and deep learning.',
       details:
-        'Built as our capstone research project for real-time UAV disease screening. The system runs YOLOv8 object detection and ResNet-50 binary classification on a Raspberry Pi 4B companion computer, while the SQLite-backed web dashboard logs detection metrics and visualizes crop health analytics for plantation operators in Initao, Misamis Oriental.',
+        'CacaoGuard is a UAV-based agricultural monitoring system designed to detect cacao black pod rot using computer vision and deep learning.',
+      contribution:
+        "As the project's frontend developer, I focused on developing the web-based monitoring dashboard and translating disease detection results into accessible, user-friendly visual interfaces.",
+      features: [
+        'Crop health monitoring dashboard',
+        'Disease detection data visualization',
+        'Responsive web interface',
+        'Detection metrics presentation',
+      ],
       stack: ['YOLOv8', 'ResNet-50', 'Raspberry Pi 4B', 'SQLite', 'Web Dashboard'],
       screenshots: [
         { src: '/projects/cacaoguard-web.png', alt: 'CacaoGuard web dashboard screenshot' },
