@@ -349,12 +349,6 @@ export const content = {
       type: 'Certification',
     },
     {
-      title: 'Mini-Hackathon Champion',
-      issuer: 'Routa Cagayan',
-      date: 'Oct 2026',
-      type: 'Achievement',
-    },
-    {
       title: "2x Dean's Lister",
       issuer: 'USTP CDO Campus (1st Sem AY 2024–2025 & 1st Sem AY 2025–2026)',
       date: '2024–2026',
@@ -388,10 +382,10 @@ export const content = {
       image: '/certifications/green-innovation-2026.jpg',
     },
     {
-      title: 'Beyond Vibe Coding: Agentic Development with Kiro',
-      issuer: 'AWS Student Builder Group – Cagayan de Oro',
+      title: 'Beyond Vibe Coding: Agentic Development with Kiro — Mini-Hackathon Champion',
+      issuer: 'AWS Student Builder Group – Cagayan de Oro (Routa Cagayan)',
       date: 'Oct 2026',
-      type: 'Participation',
+      type: 'Achievement',
       image: '/certifications/aws-kiro-2026.png',
     },
     {
