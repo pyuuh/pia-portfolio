@@ -217,12 +217,16 @@
   padding-left: 2.25rem;
 }
 
-.timeline::before {
+.timeline-item {
+  position: relative;
+}
+
+.timeline-item:not(:last-child)::before {
   content: '';
   position: absolute;
-  left: 12px;
-  top: 0.7rem;
-  bottom: 0.7rem;
+  left: calc(-2.25rem + 12px);
+  top: 1.4rem;
+  bottom: -1.6rem;
   width: 3px;
   background: repeating-linear-gradient(
     to bottom,
@@ -233,12 +237,9 @@
   );
 }
 
-.timeline-item {
-  position: relative;
-}
-
 .timeline-marker {
   position: absolute;
+  z-index: 1;
   left: -2.25rem;
   top: 1.25rem;
   width: 26px;
