@@ -8,14 +8,25 @@ export function Skills({ skills }) {
   return (
     <section id="skills" className="section">
       <div className={`container reveal ${isVisible ? 'is-visible' : ''}`} ref={ref}>
-        <div className="section-header">
-          <span className="oval-label">SKILLS</span>
-          <h2 className="section-title">
-            Skills &amp; <span className="accent">Toolbox</span>
-          </h2>
-          <p className="section-subtitle">
-            Technologies, frameworks, and specializations I use across web, mobile, and IoT builds.
-          </p>
+        <div className="skills-header-row">
+          <div className="section-header">
+            <span className="oval-label">SKILLS</span>
+            <h2 className="section-title">
+              Skills &amp; <span className="accent">Toolbox</span>
+            </h2>
+            <p className="section-subtitle">
+              Technologies, frameworks, and specializations I use across web, mobile, and IoT builds.
+            </p>
+          </div>
+
+          <div className="skills-cute-sticker" aria-hidden="true">
+            <img
+              src="/skills-sticker.jpg"
+              alt=""
+              className="skills-cute-sticker-img"
+              loading="lazy"
+            />
+          </div>
         </div>
 
         <div className="skills-bento">
