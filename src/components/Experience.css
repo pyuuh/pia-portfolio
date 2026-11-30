@@ -159,10 +159,37 @@
   font-weight: 700;
 }
 
+.spotlight-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.spotlight-exp-btn {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid #1B231E;
+  background: #FFFFFF;
+  color: #1B231E;
+  box-shadow: 2px 2px 0 #1B231E;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.spotlight-exp-btn:hover {
+  background: var(--yellow-pop);
+}
+
 .spotlight-dots {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 0.55rem;
+  gap: 0.45rem;
 }
 
 .spotlight-dot {

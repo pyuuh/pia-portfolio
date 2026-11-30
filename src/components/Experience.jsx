@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, ZoomIn } from 'lucide-react';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
 import { ImageLightbox } from './ImageLightbox';
@@ -9,6 +9,10 @@ export function Experience({ experience }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [photoIndex, setPhotoIndex] = useState(0);
   const [lightboxIndex, setLightboxIndex] = useState(null);
+  const itemRefs = useRef([]);
+  const isManualScrollingRef = useRef(false);
+  const scrollTimeoutRef = useRef(null);
+
   const current = experience[activeIndex] || experience[0];
   const photos = current.previewImages?.length
     ? current.previewImages
@@ -20,6 +24,57 @@ export function Experience({ experience }) {
     setPhotoIndex(0);
     setLightboxIndex(null);
   }, [activeIndex]);
+
+  useEffect(() => {
+    const elements = itemRefs.current.filter(Boolean);
+    if (elements.length === 0) return undefined;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (isManualScrollingRef.current) return;
+
+        const visibleEntries = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+
+        if (visibleEntries.length > 0) {
+          const idx = Number(visibleEntries[0].target.dataset.index);
+          if (!Number.isNaN(idx)) {
+            setActiveIndex(idx);
+          }
+        }
+      },
+      {
+        rootMargin: '-30% 0px -45% 0px',
+        threshold: 0.1,
+      }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+
+    return () => {
+      observer.disconnect();
+      if (scrollTimeoutRef.current) {
+        clearTimeout(scrollTimeoutRef.current);
+      }
+    };
+  }, [experience.length]);
+
+  const selectAndScrollTo = (idx) => {
+    setActiveIndex(idx);
+    const target = itemRefs.current[idx];
+    if (!target) return;
+
+    isManualScrollingRef.current = true;
+    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+    if (scrollTimeoutRef.current) {
+      clearTimeout(scrollTimeoutRef.current);
+    }
+    scrollTimeoutRef.current = setTimeout(() => {
+      isManualScrollingRef.current = false;
+    }, 650);
+  };
 
   const activePhoto = photos[photoIndex] || photos[0];
   const hasMultiplePhotos = photos.length > 1;
@@ -45,7 +100,7 @@ export function Experience({ experience }) {
             Leadership &amp; <span className="accent">Experience</span>
           </h2>
           <p className="section-subtitle">
-            Select a role on the timeline to inspect the interactive highlight card.
+            Scroll through the timeline or click any role to sync the spotlight card and jump to its details.
           </p>
         </div>
 
@@ -109,18 +164,38 @@ export function Experience({ experience }) {
               </div>
             </div>
 
-            <div className="spotlight-dots" role="tablist" aria-label="Experience spotlight switcher">
-              {experience.map((item, idx) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={idx === activeIndex}
-                  aria-label={`Show ${item.role}`}
-                  className={`spotlight-dot ${idx === activeIndex ? 'is-active' : ''}`}
-                  onClick={() => setActiveIndex(idx)}
-                />
-              ))}
+            <div className="spotlight-nav-row">
+              <button
+                type="button"
+                className="spotlight-exp-btn"
+                onClick={() => selectAndScrollTo((activeIndex - 1 + experience.length) % experience.length)}
+                aria-label="Previous experience"
+              >
+                <ChevronLeft size={16} />
+              </button>
+
+              <div className="spotlight-dots" role="tablist" aria-label="Experience spotlight switcher">
+                {experience.map((item, idx) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={idx === activeIndex}
+                    aria-label={`Show ${item.role}`}
+                    className={`spotlight-dot ${idx === activeIndex ? 'is-active' : ''}`}
+                    onClick={() => selectAndScrollTo(idx)}
+                  />
+                ))}
+              </div>
+
+              <button
+                type="button"
+                className="spotlight-exp-btn"
+                onClick={() => selectAndScrollTo((activeIndex + 1) % experience.length)}
+                aria-label="Next experience"
+              >
+                <ChevronRight size={16} />
+              </button>
             </div>
           </aside>
 
@@ -129,7 +204,14 @@ export function Experience({ experience }) {
             {experience.map((item, idx) => {
               const isSelected = idx === activeIndex;
               return (
-                <article key={item.id} className="timeline-item">
+                <article
+                  key={item.id}
+                  className="timeline-item"
+                  data-index={idx}
+                  ref={(el) => {
+                    itemRefs.current[idx] = el;
+                  }}
+                >
                   <div className={`timeline-marker ${isSelected ? 'is-active' : ''}`} aria-hidden="true">
                     <svg viewBox="0 0 24 24" width="13" height="13">
                       <path
