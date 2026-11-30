@@ -6,7 +6,7 @@ export const content = {
     roleTitle: 'UI/UX Designer & Front-End Developer',
     locationBadge: 'CAGAYAN DE ORO, PHILIPPINES',
     summary:
-      'IT student specializing in the Internet of Things, designing minimalist interfaces and building AI & IoT experiences.',
+      "I'm an Information Technology student who enjoys building intuitive digital experiences, exploring emerging technologies, and turning real-world problems into practical solutions.",
     degree: 'BS Information Technology (Major in Internet of Things)',
     university: 'University of Science and Technology of Southern Philippines (USTP) – CDO Campus',
     location: 'Cagayan de Oro City, Philippines',
