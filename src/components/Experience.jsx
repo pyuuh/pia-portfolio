@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ZoomIn } from 'lucide-react';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
+import { ImageLightbox } from './ImageLightbox';
 import './Experience.css';
 
 export function Experience({ experience }) {
   const [ref, isVisible] = useRevealOnScroll();
   const [activeIndex, setActiveIndex] = useState(0);
   const [photoIndex, setPhotoIndex] = useState(0);
+  const [lightboxIndex, setLightboxIndex] = useState(null);
   const current = experience[activeIndex] || experience[0];
   const photos = current.previewImages?.length
     ? current.previewImages
@@ -16,10 +18,15 @@ export function Experience({ experience }) {
 
   useEffect(() => {
     setPhotoIndex(0);
+    setLightboxIndex(null);
   }, [activeIndex]);
 
   const activePhoto = photos[photoIndex] || photos[0];
   const hasMultiplePhotos = photos.length > 1;
+  const lightboxImages = photos.map((src, idx) => ({
+    src,
+    alt: `${current.previewTitle} (${current.role}) — Photo ${idx + 1}`,
+  }));
 
   const handlePrevPhoto = () => {
     setPhotoIndex((prev) => (prev - 1 + photos.length) % photos.length);
@@ -51,12 +58,23 @@ export function Experience({ experience }) {
 
               {activePhoto && (
                 <div className="spotlight-photo-wrap">
-                  <img
-                    src={activePhoto}
-                    alt={`${current.previewTitle} photo ${photoIndex + 1}`}
-                    className="spotlight-photo"
-                    loading="lazy"
-                  />
+                  <button
+                    type="button"
+                    className="spotlight-photo-trigger"
+                    onClick={() => setLightboxIndex(photoIndex)}
+                    aria-label={`Zoom ${current.previewTitle} photo ${photoIndex + 1}`}
+                  >
+                    <img
+                      src={activePhoto}
+                      alt={`${current.previewTitle} photo ${photoIndex + 1}`}
+                      className="spotlight-photo"
+                      loading="lazy"
+                    />
+                    <span className="spotlight-zoom-hint" aria-hidden="true">
+                      <ZoomIn size={13} />
+                      <span>Zoom</span>
+                    </span>
+                  </button>
                   {hasMultiplePhotos && (
                     <div className="spotlight-photo-controls">
                       <button
@@ -142,6 +160,12 @@ export function Experience({ experience }) {
           </div>
         </div>
       </div>
+
+      <ImageLightbox
+        images={lightboxImages}
+        initialIndex={lightboxIndex}
+        onClose={() => setLightboxIndex(null)}
+      />
     </section>
   );
 }

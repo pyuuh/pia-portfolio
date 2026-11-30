@@ -175,6 +175,12 @@
   align-items: center;
 }
 
+.hero-photo-btn {
+  padding: 0;
+  font: inherit;
+  cursor: zoom-in;
+}
+
 .hero-photo-sticker {
   position: relative;
   width: min(300px, 76vw);

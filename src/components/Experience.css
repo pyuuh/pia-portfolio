@@ -49,6 +49,34 @@
   margin-bottom: 0.75rem;
 }
 
+.spotlight-photo-trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.spotlight-zoom-hint {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.18rem 0.5rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid #1B231E;
+  background: var(--yellow-pop);
+  color: #1B231E;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 800;
+  box-shadow: 2px 2px 0 #1B231E;
+}
+
 .spotlight-photo {
   width: 100%;
   height: 190px;

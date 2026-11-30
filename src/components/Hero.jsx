@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { ArrowDownRight, Download, Mail, MapPin } from 'lucide-react';
+import { ImageLightbox } from './ImageLightbox';
 import './Hero.css';
 
 export function Hero({ profile, hero }) {
   const [showCat, setShowCat] = useState(false);
+  const [isPortraitOpen, setIsPortraitOpen] = useState(false);
 
   return (
     <section id="hero" className="hero-banner-section">
@@ -71,19 +73,30 @@ export function Hero({ profile, hero }) {
 
         {/* Right: Formal Photo in Sticker Frame */}
         <div className="hero-right">
-          <div className="hero-photo-sticker">
+          <button
+            type="button"
+            className="hero-photo-sticker hero-photo-btn"
+            onClick={() => setIsPortraitOpen(true)}
+            aria-label={`Zoom ${profile.name} portrait`}
+          >
             <img
               src={profile.photoUrl}
               alt={`${profile.name} portrait`}
               className="hero-photo-img"
             />
             <span className="hero-photo-badge">{profile.photoBadge}</span>
-          </div>
+          </button>
         </div>
       </div>
 
       {/* Checkerboard strip */}
       <div className="checker-strip" aria-hidden="true" />
+
+      <ImageLightbox
+        images={[{ src: profile.photoUrl, alt: `${profile.name} portrait` }]}
+        initialIndex={isPortraitOpen ? 0 : null}
+        onClose={() => setIsPortraitOpen(false)}
+      />
     </section>
   );
 }
