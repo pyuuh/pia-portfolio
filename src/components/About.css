@@ -1,3 +1,11 @@
+.about-top-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  margin-bottom: 1.6rem;
+}
+
 .about-header-row {
   display: flex;
   flex-wrap: wrap;
@@ -8,11 +16,65 @@
 }
 
 .about-intro-text {
-  margin: 0 0 1.6rem;
+  margin: 0;
   max-width: 72ch;
   color: var(--text-primary);
   font-size: 1.04rem;
   line-height: 1.75;
+}
+
+.about-photo-card {
+  position: relative;
+  justify-self: center;
+  width: min(240px, 75vw);
+  padding: 0.45rem;
+  background: var(--yellow-pop);
+  cursor: zoom-in;
+  transform: rotate(2deg);
+  transition: transform 0.2s var(--ease-pop);
+}
+
+.about-photo-card:hover {
+  transform: rotate(0deg) scale(1.02);
+}
+
+.about-photo-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 22%;
+  border-radius: calc(var(--radius-md) - 6px);
+  border: 2px solid #1B231E;
+}
+
+.about-photo-zoom {
+  position: absolute;
+  right: 0.85rem;
+  bottom: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid #1B231E;
+  background: #FFFFFF;
+  color: #1B231E;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  box-shadow: 2px 2px 0 #1B231E;
+}
+
+@media (min-width: 820px) {
+  .about-top-split {
+    grid-template-columns: 1fr auto;
+    gap: 2.25rem;
+  }
+
+  .about-photo-card {
+    justify-self: end;
+  }
 }
 
 .about-meta-row {

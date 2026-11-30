@@ -268,6 +268,7 @@ export const content = {
         '/experience/isda-bulua-2.jpg',
         '/experience/isda-bulua-3.jpg',
         '/experience/isda-bulua-4.jpg',
+        '/experience/isda-bulua-5.jpg',
       ],
       highlights: [
         'Participated in advocacy initiatives and community outreach programs as part of the ISDA Bulua Advocacy Committee.',
