@@ -400,7 +400,7 @@ export const content = {
   contact: {
     hudLabel: 'CONTACT ME',
     heading: 'THANK YOU',
-    quote: '“Good design is as little design as possible — clear, thoughtful, and human.”',
+    quote: '“Ready to learn, contribute, and engineer clean solutions. Let’s build good things together. >.<”',
     items: [
       {
         id: 'email',
