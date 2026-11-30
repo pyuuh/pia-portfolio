@@ -243,6 +243,15 @@ export function Experience({ experience }) {
                         <li key={point}>{point}</li>
                       ))}
                     </ul>
+                    {item.tags?.length > 0 && (
+                      <div className="timeline-tags" aria-label="Skills">
+                        {item.tags.map((tag) => (
+                          <span key={tag} className="timeline-tag">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    )}
                   </button>
                 </article>
               );
