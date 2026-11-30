@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { Mail, Github, Linkedin, Phone, MapPin } from 'lucide-react';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
+import { ImageLightbox } from './ImageLightbox';
 import './Contact.css';
 
 const iconMap = {
@@ -12,6 +14,7 @@ const iconMap = {
 
 export function Contact({ contact, profile }) {
   const [ref, isVisible] = useRevealOnScroll();
+  const [isPhotoOpen, setIsPhotoOpen] = useState(false);
 
   return (
     <section id="contact" className="section">
@@ -20,9 +23,15 @@ export function Contact({ contact, profile }) {
           {/* Left: Mini Avatar + Compact Circular/Pill Contact Shapes */}
           <div className="contact-left-cluster">
             <div className="contact-avatar-col">
-              <div className="contact-mini-avatar">
-                <img src={profile.photoUrl} alt={profile.name} />
-              </div>
+              <button
+                type="button"
+                className="contact-mini-avatar"
+                onClick={() => setIsPhotoOpen(true)}
+                aria-label={`Zoom ${profile.name} photo`}
+                style={{ padding: 0, cursor: 'zoom-in' }}
+              >
+                <img src="/contact-photo.jpg" alt={profile.name} />
+              </button>
               <span className="contact-avatar-caption">{profile.name}</span>
             </div>
 
@@ -66,6 +75,12 @@ export function Contact({ contact, profile }) {
           </div>
         </div>
       </div>
+
+      <ImageLightbox
+        images={[{ src: '/contact-photo.jpg', alt: profile.name }]}
+        initialIndex={isPhotoOpen ? 0 : null}
+        onClose={() => setIsPhotoOpen(false)}
+      />
     </section>
   );
 }
