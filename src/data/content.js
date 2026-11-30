@@ -141,14 +141,21 @@ export const content = {
     {
       id: 'gwa-calculator',
       title: 'GWA Calculator for USTP Students',
-      status: 'Solo',
-      role: 'Solo Developer',
+      status: 'Deployed',
+      role: 'Developer • Academic Web Application',
       date: 'December 2025',
       summary:
-        'Solo project web tool that computes General Weighted Average (GWA) using the official USTP grading scheme.',
+        "A web-based GWA calculator built exclusively for USTP students to simplify grade computation using the university's grading formula. Built by a USTP student, for USTP students.",
       details:
-        'Developed and deployed a focused academic web utility tailored to USTP students, aligning grade computation with the official USTP grading scheme in a clean, responsive interface.',
-      stack: ['HTML', 'CSS', 'JavaScript'],
+        "I independently developed a web-based General Weighted Average (GWA) calculator exclusively for USTP students after noticing a recurring concern during grade release periods. Many students struggled to calculate their GWA accurately using the university's grading formula, often turning to Facebook groups to ask how to compute their grades or understand their academic standing.\n\nRecognizing this need, I created a simple, accessible, and responsive web application that automates GWA computation based on USTP's grading system. The project aims to eliminate the inconvenience of manual calculations and help students better understand their academic performance.\n\nAlthough the application currently focuses on GWA computation, I plan to expand its functionality with additional features that address students' academic needs, transforming it into a more comprehensive academic companion for the USTP community.",
+      stack: [
+        'Web Development',
+        'Frontend Development',
+        'Responsive Design',
+        'Problem-Solving',
+        'User-Centered Development',
+        'Independent Project',
+      ],
       screenshots: [
         { src: '/projects/gwa-1.png', alt: 'GWA Calculator for USTP Students main view' },
         { src: '/projects/gwa-2.png', alt: 'GWA Calculator computation result view' },

@@ -68,7 +68,11 @@ export function ProjectModal({ project, onClose }) {
           </button>
         </div>
 
-        <p className="modal-details">{project.details}</p>
+        {project.details.split('\n\n').map((para, idx) => (
+          <p key={idx} className="modal-details">
+            {para}
+          </p>
+        ))}
 
         {project.contribution && (
           <div className="modal-subsection">
