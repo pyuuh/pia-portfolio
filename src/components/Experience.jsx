@@ -1,12 +1,33 @@
-import { useState } from 'react';
-import { ImagePlus } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
 import './Experience.css';
 
 export function Experience({ experience }) {
   const [ref, isVisible] = useRevealOnScroll();
   const [activeIndex, setActiveIndex] = useState(0);
+  const [photoIndex, setPhotoIndex] = useState(0);
   const current = experience[activeIndex] || experience[0];
+  const photos = current.previewImages?.length
+    ? current.previewImages
+    : current.previewImage
+      ? [current.previewImage]
+      : [];
+
+  useEffect(() => {
+    setPhotoIndex(0);
+  }, [activeIndex]);
+
+  const activePhoto = photos[photoIndex] || photos[0];
+  const hasMultiplePhotos = photos.length > 1;
+
+  const handlePrevPhoto = () => {
+    setPhotoIndex((prev) => (prev - 1 + photos.length) % photos.length);
+  };
+
+  const handleNextPhoto = () => {
+    setPhotoIndex((prev) => (prev + 1) % photos.length);
+  };
 
   return (
     <section id="experience" className="section section-mint">
@@ -28,17 +49,37 @@ export function Experience({ experience }) {
               <span className="spotlight-tag">{current.previewTag}</span>
               <h3 className="spotlight-title">{current.previewTitle}</h3>
 
-              {current.previewImage ? (
-                <img
-                  src={current.previewImage}
-                  alt={current.previewTitle}
-                  className="spotlight-photo"
-                  loading="lazy"
-                />
-              ) : (
-                <div className="spotlight-photo-placeholder">
-                  <ImagePlus size={24} aria-hidden="true" />
-                  <span>[TODO: add experience photo]</span>
+              {activePhoto && (
+                <div className="spotlight-photo-wrap">
+                  <img
+                    src={activePhoto}
+                    alt={`${current.previewTitle} photo ${photoIndex + 1}`}
+                    className="spotlight-photo"
+                    loading="lazy"
+                  />
+                  {hasMultiplePhotos && (
+                    <div className="spotlight-photo-controls">
+                      <button
+                        type="button"
+                        className="spotlight-photo-btn"
+                        onClick={handlePrevPhoto}
+                        aria-label="Previous experience photo"
+                      >
+                        <ChevronLeft size={16} />
+                      </button>
+                      <span className="spotlight-photo-counter">
+                        {photoIndex + 1} / {photos.length}
+                      </span>
+                      <button
+                        type="button"
+                        className="spotlight-photo-btn"
+                        onClick={handleNextPhoto}
+                        aria-label="Next experience photo"
+                      >
+                        <ChevronRight size={16} />
+                      </button>
+                    </div>
+                  )}
                 </div>
               )}
 
