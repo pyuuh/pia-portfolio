@@ -102,11 +102,11 @@ export const content = {
       title: 'Personal Collection App',
       status: 'Prototype',
       role: 'UI/UX & Prototype Developer',
-      date: 'Prototype Only',
+      date: 'Case Study',
       summary:
-        'Mobile app prototype from our Personal Collection case study, allowing customers to browse and order products without visiting the office.',
+        'Designed a mobile application prototype in Figma as part of a Personal Collection case study, featuring product browsing, cart management, and remote ordering.',
       details:
-        'Developed as part of our case study on Personal Collection, this mobile application prototype enables customers to browse products and place orders remotely without needing to visit the physical office. Prototype only.',
+        'Designed a mobile application prototype in Figma as part of a Personal Collection case study. The project explores a digital alternative to in-person transactions through intuitive product browsing, shopping cart management, and remote ordering workflows.',
       stack: ['Mobile UI', 'Figma'],
       screenshots: [
         { src: '/projects/pc-1.png', alt: 'Personal Collection App prototype screen 1' },
