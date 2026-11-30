@@ -59,6 +59,11 @@
   color: var(--text-muted);
 }
 
+.cert-actions {
+  margin-top: auto;
+  padding-top: 0.6rem;
+}
+
 @media (min-width: 768px) {
   .certs-grid {
     grid-template-columns: repeat(2, 1fr);

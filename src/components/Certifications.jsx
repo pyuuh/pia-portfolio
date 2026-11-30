@@ -1,9 +1,30 @@
-import { ShieldCheck, Trophy } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { Eye, ShieldCheck, Trophy } from 'lucide-react';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
+import { ImageLightbox } from './ImageLightbox';
 import './Certifications.css';
 
 export function Certifications({ certifications }) {
   const [ref, isVisible] = useRevealOnScroll();
+  const [lightboxIndex, setLightboxIndex] = useState(null);
+
+  const certImages = useMemo(
+    () =>
+      certifications
+        .filter((item) => Boolean(item.image))
+        .map((item) => ({
+          src: item.image,
+          alt: `${item.title} — ${item.issuer} (${item.date})`,
+        })),
+    [certifications]
+  );
+
+  const handleOpenCert = (imageSrc) => {
+    const idx = certImages.findIndex((img) => img.src === imageSrc);
+    if (idx !== -1) {
+      setLightboxIndex(idx);
+    }
+  };
 
   return (
     <section id="certifications" className="section section-blush">
@@ -34,11 +55,30 @@ export function Certifications({ certifications }) {
                 </div>
                 <h3 className="cert-title">{item.title}</h3>
                 <p className="cert-issuer">{item.issuer}</p>
+
+                {item.image && (
+                  <div className="cert-actions">
+                    <button
+                      type="button"
+                      className="btn btn-primary btn-sm"
+                      onClick={() => handleOpenCert(item.image)}
+                    >
+                      <Eye size={14} aria-hidden="true" />
+                      <span>View Certificate</span>
+                    </button>
+                  </div>
+                )}
               </article>
             );
           })}
         </div>
       </div>
+
+      <ImageLightbox
+        images={certImages}
+        initialIndex={lightboxIndex}
+        onClose={() => setLightboxIndex(null)}
+      />
     </section>
   );
 }

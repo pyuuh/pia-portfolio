@@ -366,6 +366,41 @@ export const content = {
       date: 'Scholar',
       type: 'Scholarship',
     },
+    {
+      title: 'DevFest Cagayan de Oro 2026',
+      issuer: 'Google Developer Group (GDG) Cagayan de Oro',
+      date: 'Nov 2026',
+      type: 'Participation',
+      image: '/certifications/devfest-cdo-2026.jpg',
+    },
+    {
+      title: 'WELCOME ABOARD 2026: Life Skills Training & Pre-Employment Program',
+      issuer: 'City Education and Development Office (CEDO), CDO',
+      date: 'Nov 2026',
+      type: 'Completion',
+      image: '/certifications/welcome-aboard-2026.jpg',
+    },
+    {
+      title: 'Green Innovation Pitching (City Education Innovation Week 2026)',
+      issuer: 'City Education and Development Office (CEDO), CDO',
+      date: 'Nov 2026',
+      type: 'Participation',
+      image: '/certifications/green-innovation-2026.jpg',
+    },
+    {
+      title: 'Beyond Vibe Coding: Agentic Development with Kiro',
+      issuer: 'AWS Student Builder Group – Cagayan de Oro',
+      date: 'Oct 2026',
+      type: 'Participation',
+      image: '/certifications/aws-kiro-2026.png',
+    },
+    {
+      title: 'Labor Education for Graduating Students (LEGS) 2026',
+      issuer: 'USTP Career Center & Job Placement Services Office – CDO',
+      date: 'Oct 2026',
+      type: 'Completion',
+      image: '/certifications/legs-2026.jpg',
+    },
   ],
 
   contact: {
