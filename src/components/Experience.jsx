@@ -10,6 +10,7 @@ export function Experience({ experience }) {
   const [photoIndex, setPhotoIndex] = useState(0);
   const [lightboxIndex, setLightboxIndex] = useState(null);
   const itemRefs = useRef([]);
+  const timelineRef = useRef(null);
   const isManualScrollingRef = useRef(false);
   const scrollTimeoutRef = useRef(null);
 
@@ -26,54 +27,57 @@ export function Experience({ experience }) {
   }, [activeIndex]);
 
   useEffect(() => {
-    const elements = itemRefs.current.filter(Boolean);
-    if (elements.length === 0) return undefined;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (isManualScrollingRef.current) return;
-
-        const visibleEntries = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-
-        if (visibleEntries.length > 0) {
-          const idx = Number(visibleEntries[0].target.dataset.index);
-          if (!Number.isNaN(idx)) {
-            setActiveIndex(idx);
-          }
-        }
-      },
-      {
-        rootMargin: '-30% 0px -45% 0px',
-        threshold: 0.1,
-      }
-    );
-
-    elements.forEach((el) => observer.observe(el));
-
     return () => {
-      observer.disconnect();
       if (scrollTimeoutRef.current) {
         clearTimeout(scrollTimeoutRef.current);
       }
     };
-  }, [experience.length]);
+  }, []);
+
+  const handleTimelineScroll = () => {
+    if (isManualScrollingRef.current) return;
+    const container = timelineRef.current;
+    if (!container) return;
+
+    const atBottom =
+      container.scrollTop + container.clientHeight >= container.scrollHeight - 12;
+    if (atBottom) {
+      setActiveIndex(experience.length - 1);
+      return;
+    }
+
+    const anchor = container.scrollTop + container.clientHeight * 0.28;
+    let closestIdx = 0;
+    let minDist = Infinity;
+
+    itemRefs.current.forEach((el, idx) => {
+      if (!el) return;
+      const dist = Math.abs(el.offsetTop - anchor);
+      if (dist < minDist) {
+        minDist = dist;
+        closestIdx = idx;
+      }
+    });
+
+    setActiveIndex(closestIdx);
+  };
 
   const selectAndScrollTo = (idx) => {
     setActiveIndex(idx);
+    const container = timelineRef.current;
     const target = itemRefs.current[idx];
-    if (!target) return;
+    if (!container || !target) return;
 
     isManualScrollingRef.current = true;
-    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const targetTop = Math.max(0, target.offsetTop - 16);
+    container.scrollTo({ top: targetTop, behavior: 'smooth' });
 
     if (scrollTimeoutRef.current) {
       clearTimeout(scrollTimeoutRef.current);
     }
     scrollTimeoutRef.current = setTimeout(() => {
       isManualScrollingRef.current = false;
-    }, 650);
+    }, 550);
   };
 
   const activePhoto = photos[photoIndex] || photos[0];
@@ -199,8 +203,12 @@ export function Experience({ experience }) {
             </div>
           </aside>
 
-          {/* Right: Interactive Timeline */}
-          <div className="timeline">
+          {/* Right: Scrollable Interactive Timeline */}
+          <div
+            className="timeline"
+            ref={timelineRef}
+            onScroll={handleTimelineScroll}
+          >
             {experience.map((item, idx) => {
               const isSelected = idx === activeIndex;
               return (
@@ -223,7 +231,7 @@ export function Experience({ experience }) {
                   <button
                     type="button"
                     className={`sticker-card timeline-card ${isSelected ? 'is-selected' : ''}`}
-                    onClick={() => setActiveIndex(idx)}
+                    onClick={() => selectAndScrollTo(idx)}
                   >
                     <div className="timeline-top">
                       <h3 className="timeline-role">{item.role}</h3>

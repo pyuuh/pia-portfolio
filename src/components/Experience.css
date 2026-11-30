@@ -321,10 +321,30 @@
   .exp-interactive-grid {
     grid-template-columns: 0.85fr 1.15fr;
     gap: 2.25rem;
+    align-items: start;
   }
 
-  .exp-spotlight {
-    position: sticky;
-    top: calc(var(--nav-height) + 1.5rem);
+  .timeline {
+    max-height: 580px;
+    overflow-y: auto;
+    padding-right: 0.75rem;
+    padding-top: 0.25rem;
+    padding-bottom: 0.5rem;
+    scroll-behavior: smooth;
+  }
+
+  .timeline::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .timeline::-webkit-scrollbar-track {
+    background: rgba(27, 35, 30, 0.08);
+    border-radius: 999px;
+  }
+
+  .timeline::-webkit-scrollbar-thumb {
+    background: var(--green-dark);
+    border-radius: 999px;
+    border: 2px solid transparent;
   }
 }
