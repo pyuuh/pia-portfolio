@@ -89,13 +89,15 @@ export const content = {
       id: 'routa-cagayan',
       title: 'Routa Cagayan',
       status: 'Champion',
-      role: 'UI & Integration Developer',
-      date: 'October 2026',
+      role: 'UI/UX Designer & Pitcher',
+      date: 'Mini-Hackathon Champion',
       summary:
-        'Mini-hackathon champion. A public-transport route finder for Cagayan de Oro City.',
+        'A smart urban mobility application designed to improve public transportation accessibility and navigation in Cagayan de Oro City.',
       details:
-        'Architected a smart urban mobility and transit-optimization web app focused on public-transport accessibility across Cagayan de Oro City. Built responsive UI components and route-integration logic under tight hackathon deadlines.',
-      stack: ['React', 'JavaScript', 'CSS', 'Responsive UI'],
+        'ROUTA CAGAYAN is a smart urban mobility application designed to improve public transportation accessibility and navigation in Cagayan de Oro City.',
+      contribution:
+        "As the team's UI/UX designer and pitcher, I focused on creating an intuitive user experience and communicating the application's purpose, functionality, and value proposition to the judging panel. Our team emerged as the Mini-Hackathon Champion, demonstrating the importance of combining user-centered design, innovation, and effective storytelling.",
+      stack: ['UI/UX Design', 'Prototyping', 'Design Thinking', 'Product Pitching', 'Hackathon Champion'],
       screenshots: [
         { src: '/projects/routa-1.png', alt: 'Routa Cagayan screenshot 1' },
         { src: '/projects/routa-2.png', alt: 'Routa Cagayan screenshot 2' },
