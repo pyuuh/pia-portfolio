@@ -167,12 +167,21 @@ export const content = {
       title: 'Ampria',
       status: 'Concept',
       role: 'Concept & UI Prototype Designer',
-      date: 'Concept Only',
+      date: 'IoT Energy Monitoring',
       summary:
-        'IoT energy-monitoring app concept and UI prototype that tracks per-appliance kWh and daily cost.',
+        'An IoT-based energy monitoring concept and Figma mobile prototype that makes household electricity consumption visible, understandable, and manageable.',
       details:
-        'Explored an IoT energy-monitoring interface tracking per-appliance kWh usage and estimated daily cost. Kept as a concept and UI prototype only; not developed further because similar plug-in devices already exist.',
-      stack: ['IoT Concept', 'UI/UX Prototype', 'Figma'],
+        'Ampria is an IoT-based energy monitoring concept designed to help households better understand their electricity consumption and manage their energy expenses. The idea was inspired by the difficulty of identifying which household appliances contribute the most to monthly electricity bills.\n\nAs part of the project, I contributed to conceptualizing the solution and designing a mobile application prototype in Figma. The proposed application features an interactive dashboard, individual appliance monitoring, energy consumption visualizations, estimated electricity costs, and notifications for excessive power usage. Its design focuses on translating complex energy consumption data into accessible and meaningful information, helping users make more informed decisions about their electricity usage.\n\nFollowing an exploration of existing market solutions, the project remained at the concept and prototyping stage rather than proceeding to full-scale IoT implementation. Despite this, Ampria provided valuable experience in IoT conceptualization, product design, data visualization, and user-centered problem-solving. It also reinforced the importance of market research and product differentiation when developing technology-driven solutions.',
+      stack: [
+        'IoT Concept',
+        'UI/UX Design',
+        'Figma',
+        'Mobile Prototyping',
+        'Data Visualization',
+        'Energy Monitoring',
+        'Product Ideation',
+        'Market Research',
+      ],
       screenshots: [
         { src: '/projects/ampria-1.png', alt: 'Ampria IoT energy monitoring UI screen 1' },
         { src: '/projects/ampria-2.png', alt: 'Ampria IoT energy monitoring UI screen 2' },
